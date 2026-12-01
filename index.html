@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Administrativo e Indicadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Controle Operacional e Indicadores</h1>
+        <p>Registro de tarefas, metas diárias e acompanhamento de produtividade</p>
+    </header>
+
+    <main class="container">
+        <!-- Resumo numérico atualizado dinamicamente -->
+        <section class="painel-resumo">
+            <div class="card-indicador">
+                <span>Total de Tarefas</span>
+                <strong id="total-tarefas">0</strong>
+            </div>
+            <div class="card-indicador">
+                <span>Concluídas</span>
+                <strong id="total-concluidas">0</strong>
+            </div>
+            <div class="card-indicador">
+                <span>Eficiência (%)</span>
+                <strong id="taxa-eficiencia">0%</strong>
+            </div>
+        </section>
+
+        <!-- Formulário de inclusão de atividade -->
+        <section class="card">
+            <h2>Nova Atividade Operacional</h2>
+            <form id="form-atividade" class="form-linha">
+                <input type="text" id="descricao" placeholder="Descrição da rotina (ex.: Conferência de estoque)" required>
+                <select id="setor">
+                    <option value="Administrativo">Administrativo</option>
+                    <option value="Controle de Qualidade">Controle de Qualidade</option>
+                    <option value="Atendimento">Atendimento</option>
+                </select>
+                <button type="submit">Adicionar</button>
+            </form>
+        </section>
+
+        <!-- Tabela de acompanhamento -->
+        <section class="card">
+            <h2>Registro de Rotinas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atividade</th>
+                        <th>Setor</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-corpo"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
